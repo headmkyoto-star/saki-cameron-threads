@@ -2,6 +2,11 @@ name: Threads自動投稿 - さきキャメロン
 
 on:
   workflow_dispatch:  # cron-job.org からHTTPで呼び出す
+    inputs:
+      force:
+        description: '休みの曜日でも投稿する（手動テスト用）'
+        type: boolean
+        default: false
 
 permissions:
   contents: write
@@ -18,6 +23,7 @@ jobs:
       - run: pip install requests anthropic
       - env:
           THREADS_ACCESS_TOKEN: ${{ secrets.THREADS_ACCESS_TOKEN }}
+          FORCE_POST: ${{ inputs.force }}
           THREADS_USER_ID: ${{ secrets.THREADS_USER_ID }}
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
         run: python post_to_threads.py
